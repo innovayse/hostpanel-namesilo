@@ -45,6 +45,23 @@ Tested against vendor test environment: not yet.
 The unit tests run the plugin against a local stub of the NameSilo API. Before the first live use, run through the
 assumptions listed above and in the operator guide on a NameSilo test account.
 
+## Marketplace listing
+
+The cover and three screenshots are in `screenshots/` (1600 by 1000, WebP) and ship in the package; their editable SVG
+sources are in `design/`. They are mockups of this plugin's own Hostpanel screens: the settings, the order flow and the
+domain page. Only generic example data is shown.
+
+## Brand assets
+
+The plugin icon, the cover and the screenshots show the NameSilo logo, unaltered, as NameSilo publishes it on its own
+website. NameSilo has no press page. The wordmark is `https://www.namesilo.com/static/assets/img/logo-light.svg` and the
+icon is `https://www.namesilo.com/favicon.ico`. The icon is the single 201 by 201 frame of that file written out as a
+PNG with its pixels unchanged. The design sources in `design/` use the wordmark's path data and colors character for
+character inside a nested `<svg>`, and the cover and the screenshots are rendered from them at 1600 by 1000.
+`BrandAssetsTests` pins the icon bytes and the path data and the colors. The NameSilo name and logo belong to their owner
+and are used here only to identify the service this plugin connects to; they are not licensed under this repository's
+license.
+
 ## Development
 
 Rules for changing this repository are in [rules/](rules/README.md). Build and test in a container with the
