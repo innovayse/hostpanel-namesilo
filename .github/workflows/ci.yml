@@ -56,13 +56,21 @@ jobs:
           cp "$out/Innovayse.Hostpanel.Plugins.NameSilo.dll" dist/namesilo/
           cp "$PROJECT_DIR/plugin.json" dist/namesilo/
           cp CHANGELOG.md dist/namesilo/
-          mkdir -p dist/namesilo/assets
-          cp "$PROJECT_DIR/assets/icon.svg" dist/namesilo/assets/
-          mkdir -p dist/namesilo/screenshots
-          cp screenshots/*.webp dist/namesilo/screenshots/
+          expected=3
+          # The icon and the screenshots are optional until the vendor artwork is cleared for use.
+          if [ -f "$PROJECT_DIR/assets/icon.svg" ]; then
+            mkdir -p dist/namesilo/assets
+            cp "$PROJECT_DIR/assets/icon.svg" dist/namesilo/assets/
+            expected=$((expected + 1))
+          fi
+          if ls screenshots/*.webp > /dev/null 2>&1; then
+            mkdir -p dist/namesilo/screenshots
+            cp screenshots/*.webp dist/namesilo/screenshots/
+            expected=$((expected + $(ls screenshots/*.webp | wc -l)))
+          fi
           count=$(find dist/namesilo -type f | wc -l)
-          if [ "$count" -ne "$((4 + $(ls screenshots/*.webp | wc -l)))" ]; then
-            echo "Expected the assembly, the manifest, the changelog, the icon and the screenshots only, found $count files."
+          if [ "$count" -ne "$expected" ]; then
+            echo "Expected the assembly, the manifest, the changelog and the optional icon and screenshots only, found $count files."
             exit 1
           fi
           if [ -e "$out/Hostpanel.Sdk.dll" ]; then
