@@ -43,7 +43,7 @@ but the API client talks to the vendor.
 - **Never carry the host's assemblies.** The SDK and every package the host provides are referenced with
   `ExcludeAssets="runtime"`: the host already loads them, and a second copy breaks every cast.
   The host also refuses a package holding an assembly it reserves. The package holds exactly
-  the plugin assembly, `plugin.json`, `CHANGELOG.md`, `assets/icon.svg` (the icon the manifest names) and the `screenshots/` images before signing.
+  the plugin assembly, `plugin.json`, `CHANGELOG.md`, `assets/icon.png` (the icon the manifest names) and the `screenshots/` images before signing.
 - **Read settings through `IConfiguration` only.** The host hands the plugin a configuration containing its own
   settings and nothing else.
 - **Never log or report a credential, a token or a vendor response body.**

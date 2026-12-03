@@ -169,4 +169,25 @@ public sealed class PluginManifestTests
             }
         }
     }
+
+    /// <summary>
+    /// The icon the manifest names ships beside it and is a square PNG of at least 32 pixels.
+    /// </summary>
+    [Fact]
+    public void Manifest_TheIcon_IsASquarePngInsideThePackage()
+    {
+        using var manifest = RepositoryFiles.ManifestDocument();
+        var icon = manifest.RootElement.GetProperty("icon").GetString();
+
+        Assert.Equal("assets/icon.png", icon);
+        Assert.Matches("^#[0-9a-fA-F]{6}$", manifest.RootElement.GetProperty("color").GetString());
+
+        var bytes = File.ReadAllBytes(RepositoryFiles.ProjectPath(icon!.Split('/')));
+        byte[] signature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+        Assert.Equal(signature, bytes[..signature.Length]);
+        var width = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16, 4));
+        var height = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(20, 4));
+        Assert.Equal(width, height);
+        Assert.True(width >= 32);
+    }
 }

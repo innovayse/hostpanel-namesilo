@@ -17,6 +17,7 @@
     <!-- ExcludeAssets="runtime": the host already loads Hostpanel.Sdk.dll, and a second copy breaks every cast. -->
     <PackageReference Include="Hostpanel.Sdk" ExcludeAssets="runtime" />
     <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="assets/icon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

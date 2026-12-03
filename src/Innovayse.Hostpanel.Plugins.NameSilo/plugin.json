@@ -7,6 +7,8 @@
   "description": "Register, transfer and renew domains through the NameSilo reseller API, with DNS records and e-mail forwarding.",
   "type": "Registrar",
   "category": "Domains",
+  "color": "#00ADF2",
+  "icon": "assets/icon.png",
   "entryPoint": "Innovayse.Hostpanel.Plugins.NameSilo.NameSiloRegistrarPlugin",
   "sdkVersion": "1.0",
   "sdkPackageVersion": "3.19.0",
