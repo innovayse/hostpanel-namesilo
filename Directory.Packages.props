@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The plugin contract, pinned to the released 3.19.0 from nuget.org so a new SDK release never changes
+         this plugin by surprise. 3.19.0 is first shipped by host 0.12.0 (the SDK's PluginSdkHostReleases table), which
+         is the minHostVersion in plugin.json. Move both deliberately, with a CHANGELOG entry. -->
+    <PackageVersion Include="Hostpanel.Sdk" Version="[3.19.0]" />
+
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageVersion Include="FluentAssertions" Version="6.12.2" />
+  </ItemGroup>
+</Project>

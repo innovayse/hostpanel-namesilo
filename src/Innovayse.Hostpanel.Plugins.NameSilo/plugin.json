@@ -1,0 +1,78 @@
+{
+  "manifestVersion": 2,
+  "id": "namesilo",
+  "name": "NameSilo",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Register, transfer and renew domains through the NameSilo reseller API, with DNS records and e-mail forwarding.",
+  "type": "Registrar",
+  "category": "Domains",
+  "entryPoint": "Innovayse.Hostpanel.Plugins.NameSilo.NameSiloRegistrarPlugin",
+  "sdkVersion": "1.0",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "license": "Proprietary",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-namesilo#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-namesilo/issues",
+  "capabilities": [ "registrarOperations", "registrarWhois", "registrarEmailForwarding" ],
+  "settings": [
+    { "key": "apiKey", "label": "setting.apiKey", "type": "secret", "required": true, "connectionRole": "apiKey",
+      "description": "setting.apiKey.description" },
+    { "key": "accountName", "label": "setting.accountName", "type": "text", "required": false, "connectionRole": "accountName",
+      "description": "setting.accountName.description" },
+    { "key": "sandbox", "label": "setting.sandbox", "type": "boolean", "required": false, "default": "false",
+      "connectionRole": "testMode", "description": "setting.sandbox.description" },
+    { "key": "sandboxUrl", "label": "setting.sandboxUrl", "type": "url", "required": false, "connectionRole": "apiUrl",
+      "placeholder": "https://sandbox.example/api/", "description": "setting.sandboxUrl.description" }
+  ],
+  "domainFields": [
+    { "zones": ["us"], "operations": "register, transfer, contactChange",
+      "fields": [
+        { "key": "usnc", "label": "domain.usnc", "type": "select", "required": true,
+          "options": [
+            { "value": "C11", "label": "domain.usnc.c11" }, { "value": "C12", "label": "domain.usnc.c12" },
+            { "value": "C21", "label": "domain.usnc.c21" }, { "value": "C31", "label": "domain.usnc.c31" },
+            { "value": "C32", "label": "domain.usnc.c32" }
+          ] },
+        { "key": "usap", "label": "domain.usap", "type": "select", "required": true,
+          "options": [
+            { "value": "P1", "label": "domain.usap.p1" }, { "value": "P2", "label": "domain.usap.p2" },
+            { "value": "P3", "label": "domain.usap.p3" }, { "value": "P4", "label": "domain.usap.p4" },
+            { "value": "P5", "label": "domain.usap.p5" }
+          ] }
+      ] },
+    { "zones": ["eu"], "operations": "register, transfer, contactChange",
+      "fields": [
+        { "key": "eucs", "label": "domain.eucs", "description": "domain.eucs.description", "type": "text",
+          "required": true, "pattern": "[A-Z]{2}", "minLength": 2, "maxLength": 2 }
+      ] }
+  ],
+  "locales": {
+    "en": {
+      "setting.apiKey": "API key",
+      "setting.apiKey.description": "The key from the API Manager page of your NameSilo account. It is stored encrypted and never logged.",
+      "setting.accountName": "Account user name (optional)",
+      "setting.accountName.description": "Your NameSilo user name, for your own reference. NameSilo authenticates by API key only.",
+      "setting.sandbox": "Sandbox mode",
+      "setting.sandbox.description": "Send every call to the sandbox address below and never to the live API.",
+      "setting.sandboxUrl": "Sandbox API address",
+      "setting.sandboxUrl.description": "The HTTPS base address of the API NameSilo gave you with your sandbox credentials, ending in /api/. Required in sandbox mode.",
+      "domain.usnc": ".US nexus category",
+      "domain.usnc.c11": "C11: a US citizen",
+      "domain.usnc.c12": "C12: a permanent resident of the US",
+      "domain.usnc.c21": "C21: a US organization",
+      "domain.usnc.c31": "C31: a foreign entity that regularly does business in the US",
+      "domain.usnc.c32": "C32: a foreign entity with an office in the US",
+      "domain.usap": ".US application purpose",
+      "domain.usap.p1": "P1: business use for profit",
+      "domain.usap.p2": "P2: non-profit business, club, association or religious organization",
+      "domain.usap.p3": "P3: personal use",
+      "domain.usap.p4": "P4: educational purposes",
+      "domain.usap.p5": "P5: government purposes",
+      "domain.eucs": "Country of citizenship",
+      "domain.eucs.description": "The two letter code of an EU country of citizenship, for example DE."
+    }
+  },
+  "changelog": "First release: availability, prices, register, transfer, renew, nameservers, lock, auto renew, privacy, contacts, DNS records, e-mail forwarding and WHOIS."
+}

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>Innovayse.Hostpanel.Plugins.NameSilo</RootNamespace>
+    <AssemblyName>Innovayse.Hostpanel.Plugins.NameSilo</AssemblyName>
+    <!-- Must equal "version" in plugin.json and the release tag without the v. -->
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ExcludeAssets="runtime": the host already loads Hostpanel.Sdk.dll, and a second copy breaks every cast. -->
+    <PackageReference Include="Hostpanel.Sdk" ExcludeAssets="runtime" />
+    <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Innovayse.Hostpanel.Plugins.NameSilo.Tests" />
+  </ItemGroup>
+
+</Project>
