@@ -1,0 +1,2 @@
+# gitleaks false positives, reviewed: test fixtures with synthetic or documented sample values, PEM marker strings, format samples and character alphabets. No live credential.
+2746659a503c1b8b061c30a6da478fbf6d31a3b7:tests/Innovayse.Hostpanel.Plugins.NameSilo.Tests/Support/NameSiloFixtures.cs:generic-api-key:19
